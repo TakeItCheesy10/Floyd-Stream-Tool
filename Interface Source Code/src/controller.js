@@ -26,7 +26,7 @@ function scoreField(p, suffix, label, sfOnly = false) {
     const host = node('div', 'score-control' + (sfOnly ? ' sf6-only' : ''));
     host.append(field(label, p + suffix, { type: 'number', min: 0, max: suffix === 'BattleScore' ? 2 : 999 }));
     const buttons = node('div');
-    for (const [symbol, change] of [['−', -1], ['+', 1]]) { const button = node('button', '', symbol); button.type = 'button'; button.setAttribute('aria-label', `${p === 'p1' ? 'Home' : 'Away'} ${label.toLowerCase()} ${change > 0 ? 'increase' : 'decrease'}`); button.onclick = () => adjust(p + suffix, change); buttons.append(button); }
+    for (const [symbol, change] of [['-', -1], ['+', 1]]) { const button = node('button', '', symbol); button.type = 'button'; button.setAttribute('aria-label', `${p === 'p1' ? 'Home' : 'Away'} ${label.toLowerCase()} ${change > 0 ? 'increase' : 'decrease'}`); button.onclick = () => adjust(p + suffix, change); buttons.append(button); }
     host.append(buttons); return host;
 }
 function buildPlayers() {
@@ -35,7 +35,7 @@ function buildPlayers() {
     for (const p of ['p1', 'p2']) {
         const side = p === 'p1' ? 'home' : 'away';
         const panel = node('article', 'player ' + side);
-        const head = node('header', 'player-header'); head.append(node('strong', '', side.toUpperCase() + ' SIDE'), node('span', '', p === 'p1' ? 'PLAYER 1 · F1' : 'PLAYER 2 · F2'));
+        const head = node('header', 'player-header'); head.append(node('strong', '', side.toUpperCase() + ' SIDE'), node('span', '', p === 'p1' ? 'PLAYER 1 � F1' : 'PLAYER 2 � F2'));
         const teamRow = node('div', 'competitor-row');
         const playerRow = node('div', 'competitor-row');
         const series = scoreField(p, 'NScore', 'Team set wins');
@@ -62,7 +62,7 @@ async function loadSkins(p, selected) {
     let skins = ['1'];
     if (!sf6() && character && character !== 'Random') {
         try { skins = profiles.find(g=>g.id===live.gameId)?.characters.find(c=>c.name===character)?.skins || (await api('/api/json/Character%20Info/' + encodeURIComponent(character))).skinList.map(String); }
-        catch { status('Character assets unavailable · reconnecting', 'error'); return; }
+        catch { status('Character assets unavailable � reconnecting', 'error'); return; }
     }
     if (controls[p + 'Character'].value !== character) return;
     controls[p + 'Skin'].value = skins.includes(String(selected)) ? String(selected) : skins[0];
@@ -103,8 +103,8 @@ async function paint(saved) {
         $('allowIntro').checked = Boolean(live.match.allowIntro);
         $('stage').value=live.match.stage==='Random'?'':live.match.stage||'';
         await Promise.all(['p1', 'p2'].map(async p => { await loadSkins(p, live.match[p + 'Skin']); updateArt(p); }));
-        $('shortcutHint').textContent = 'F1 / F2: increase player wins · Enter: publish';
-        setLimits(); dirty = false; status('LIVE · All changes published');
+        $('shortcutHint').textContent = 'F1 / F2: increase player wins � Enter: publish';
+        setLimits(); dirty = false; status('LIVE � All changes published');
     } finally { loading = false; }
 }
 function setLimits() {
@@ -143,7 +143,7 @@ async function publish() {
         live = await api('/api/scoreboard', { ...merged, gameId: live.gameId });
         dirty = revision !== editedAt;
         if (!dirty) await paint(live);
-        status(dirty ? 'Unpublished changes' : 'LIVE · All changes published', dirty ? 'pending' : 'live');
+        status(dirty ? 'Unpublished changes' : 'LIVE � All changes published', dirty ? 'pending' : 'live');
     } catch (error) { status(error.message, 'error'); }
     finally { busy = false; document.querySelectorAll('#publish,[data-publish]').forEach(button => button.disabled = false); $('gameSelect').disabled = false; }
 }
@@ -160,7 +160,7 @@ async function refresh() {
         if (!busy && !loading && live) {
             const changed = await api('/api/last-update');
             if (disconnected) {
-                status(dirty ? 'Unpublished changes' : 'LIVE · All changes published', dirty ? 'pending' : 'live');
+                status(dirty ? 'Unpublished changes' : 'LIVE � All changes published', dirty ? 'pending' : 'live');
                 disconnected = false;
                 const preview=$('previewFrame');
                 if (!$('previewPanel').hidden && preview.getAttribute('src')) preview.src=preview.getAttribute('src');
@@ -177,14 +177,14 @@ async function refresh() {
                 else await paint(saved);
             }
         }
-    } catch { disconnected = true; status('Disconnected · keep the desktop app running', 'error'); }
+    } catch { disconnected = true; status('Disconnected � keep the desktop app running', 'error'); }
     setTimeout(refresh, 1000);
 }
 async function init() {
     [profiles, info] = await Promise.all([api('/api/games'), api('/api/json/InterfaceInfo')]);
     $('gameSelect').replaceChildren(...profiles.map(g => new Option(g.name, g.id)));
     await paint(await api('/api/state')); $('gameSelect').disabled = false;
-    document.querySelector('.app').addEventListener('input', event => { if (!event.target.closest('#shortcutSettings') && event.target.matches('input,select') && event.target.id !== 'gameSelect') edited(); });
+    document.querySelector('.app').addEventListener('input', event => { if (!event.target.closest('#shortcutSettings, #startingSoonSettings') && event.target.matches('input,select') && event.target.id !== 'gameSelect') edited(); });
     $('bestOf').addEventListener('change', setLimits);
     $('gameSelect').onchange = switchGame; $('publish').onclick = publish; document.querySelectorAll('[data-publish]').forEach(button => button.onclick = publish);
     $('discard').onclick = async () => { if (busy) return; try { await paint(await api('/api/state')); } catch (error) { status(error.message, 'error'); } };
@@ -203,16 +203,16 @@ async function init() {
       if(busy||loading||sf6())return;busy=true;
       try {const pending=draft(),hadEdits=dirty;const saved=await api('/api/reset-selections',{});
        Object.assign(pending,{p1Character:'Random',p2Character:'Random',p1Skin:'1',p2Skin:'1',stage:'Random'});
-       await paint({...saved,match:hadEdits?pending:saved.match});live=saved;if(hadEdits)edited();else status('LIVE · Fighters and stage reset');
+       await paint({...saved,match:hadEdits?pending:saved.match});live=saved;if(hadEdits)edited();else status('LIVE � Fighters and stage reset');
       }catch(e){status(e.message,'error')}finally{busy=false}
     };
     $('copySmashVsUrl').onclick=async()=>{const url=location.origin+'/overlay/versus?game=smash-ultimate';try{await navigator.clipboard.writeText(url);status('Smash VS URL copied')}catch{status(url)}};
     $('copySf6VsUrl').onclick = async () => { const url = location.origin + '/overlay/versus?game=street-fighter-6'; try { await navigator.clipboard.writeText(url); status('Street Fighter VS URL copied'); } catch { status('SF6 VS URL: ' + url); } };
     $('copyObsUrl').onclick = async () => { try { await navigator.clipboard.writeText(location.origin + '/overlay/scoreboard'); status('OBS scoreboard URL copied'); } catch { status('OBS URL: ' + location.origin + '/overlay/scoreboard'); } };
-    document.querySelectorAll('[data-preview]').forEach(button => { button.onclick = () => { $('previewPanel').hidden = false; $('previewTitle').textContent = button.textContent + ' · live'; $('previewFrame').src = '/overlay/' + button.dataset.preview; }; });
+    document.querySelectorAll('[data-preview]').forEach(button => { button.onclick = () => { $('previewPanel').hidden = false; $('previewTitle').textContent = button.textContent + ' � live'; $('previewFrame').src = '/overlay/' + button.dataset.preview; }; });
     $('closePreview').onclick = () => { $('previewPanel').hidden = true; $('previewFrame').removeAttribute('src'); };
     document.addEventListener('keydown', event => {
-        if (event.target.closest('#shortcutSettings')) return;
+        if (event.target.closest('#shortcutSettings, #startingSoonSettings')) return;
         if ((event.key === 'F1' || event.key === 'F2') && !event.ctrlKey && !event.altKey && !event.shiftKey) {
             if (window.floydGlobalKeys?.has(event.key.toUpperCase())) return;
             event.preventDefault(); adjust((event.key === 'F1' ? 'p1' : 'p2') + 'BattleScore', 1);
@@ -224,3 +224,4 @@ async function init() {
     refresh();
 }
 init().catch(error => status(error.message, 'error'));
+

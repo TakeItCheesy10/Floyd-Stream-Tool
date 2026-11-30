@@ -1,7 +1,10 @@
-# Floyd Stream Tool 2.1.4
+# Floyd Stream Tool 2.2.0
 
-- Updated Electron and application dependencies to address known dependency security advisories.
-- Rejects compressed requests to the local scoreboard server.
-- Existing OBS URLs, saved matches, themes and shortcuts remain in place.
+- New animated Starting Soon screen for any game.
+- Set a school name, primary and secondary colors, and an optional school logo.
+- Preview and publish the Starting Soon screen independently from the live scoreboard.
+- New OBS browser source: http://127.0.0.1:1111/overlay/starting-soon
 
-Please test the app on your personal computer. A follow-up security review is recommended before school deployment.
+Saved matches, shortcuts and existing OBS links remain in place.
+
+
