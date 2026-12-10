@@ -1,5 +1,5 @@
-# Floyd Stream Tool 2.2.5
+# Floyd Stream Tool 2.2.6
 
-- Floyd scoreboards have mirrored panels and horizontal pixel patterns.
-- Animated light streaks and pixels travel from the outer edges toward the center.
-- School colors, Default theme and existing OBS links remain available.
+- Compact window and match controls put both sides within easier reach.
+- Previews and OBS links are grouped together; duplicate publish control removed.
+- Floyd scoreboard primary school colors are brighter while the existing pattern and animation remain.
