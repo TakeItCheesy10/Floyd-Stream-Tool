@@ -12,9 +12,8 @@
    if(!w||!h)return;if(w===width&&h===height&&p===primary&&s===secondary)return;
    width=canvas.width=texture.width=w;height=canvas.height=texture.height=h;primary=p;secondary=s;seed=4301;
    tx.fillStyle='#030916';tx.fillRect(0,0,w,h);
-   tx.globalAlpha=.26;tx.fillStyle=p;tx.fillRect(0,0,w,h);tx.globalAlpha=1;
-   for(let i=0;i<28;i++){const y=random()*h,bar=2+random()*10;tx.globalAlpha=.12+random()*.24;tx.fillStyle=i%8===0?s:p;tx.fillRect(0,y,w,bar)}
-   for(let i=0;i<270;i++){const x=random()*w,y=random()*h,size=2+Math.floor(random()*9);tx.globalAlpha=.12+random()*.48;tx.fillStyle=random()<.1?s:p;tx.fillRect(x,y,size,size);if(random()<.22)tx.fillRect(x+size,y,size*2,Math.max(1,size/3))}
+   for(let i=0;i<28;i++){const y=random()*h,bar=2+random()*10;tx.globalAlpha=.06+random()*.18;tx.fillStyle=i%8===0?s:p;tx.fillRect(0,y,w,bar)}
+   for(let i=0;i<270;i++){const x=random()*w,y=random()*h,size=2+Math.floor(random()*9);tx.globalAlpha=.08+random()*.42;tx.fillStyle=random()<.1?s:p;tx.fillRect(x,y,size,size);if(random()<.22)tx.fillRect(x+size,y,size*2,Math.max(1,size/3))}
    tx.globalAlpha=1;
    particles=Array.from({length:45},()=>({x:random()*w,y:random()*h,size:2+random()*5,speed:24+random()*30,accent:random()<.12}));
    streaks=Array.from({length:8},()=>({offset:random()*(w+250),y:8+random()*(h-16),speed:70+random()*70,length:45+random()*110,accent:random()<.2}));
