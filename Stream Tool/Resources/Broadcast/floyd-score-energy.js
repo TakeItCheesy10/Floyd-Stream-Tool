@@ -12,6 +12,8 @@
    if(!w||!h)return;if(w===width&&h===height&&p===primary&&s===secondary)return;
    width=canvas.width=texture.width=w;height=canvas.height=texture.height=h;primary=p;secondary=s;seed=4301;
    tx.fillStyle='#030916';tx.fillRect(0,0,w,h);
+   // Lift the primary color under the existing texture without changing its motion.
+   tx.globalAlpha=.30;tx.fillStyle=primary;tx.fillRect(0,0,w,h);tx.globalAlpha=1;
    for(let i=0;i<28;i++){const y=random()*h,bar=2+random()*10;tx.globalAlpha=.06+random()*.18;tx.fillStyle=i%8===0?s:p;tx.fillRect(0,y,w,bar)}
    for(let i=0;i<270;i++){const x=random()*w,y=random()*h,size=2+Math.floor(random()*9);tx.globalAlpha=.08+random()*.42;tx.fillStyle=random()<.1?s:p;tx.fillRect(x,y,size,size);if(random()<.22)tx.fillRect(x+size,y,size*2,Math.max(1,size/3))}
    tx.globalAlpha=1;
