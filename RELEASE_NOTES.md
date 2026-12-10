@@ -1,5 +1,4 @@
-# Floyd Stream Tool 2.6.0
+# Floyd Stream Tool 2.6.1
 
-- Added Madden NFL player name panels with 32 selectable NFL teams and matching team colors.
-- Away is on the left and home is on the right, with transparent cutouts for the game's timeout indicators.
-- Existing games and OBS scoreboard URL remain available.
+- Madden competitor names now use the selected NFL team color on light scoreboard-matching boxes.
+- The in-game team logos and timeout indicators remain visible.
