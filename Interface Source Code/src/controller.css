@@ -59,3 +59,30 @@ body:not([data-game="street-fighter-6"]) .sf6-only{display:none!important}body[d
 @media(max-width:440px){.app-header>img{width:42px;height:42px}.app-header{gap:8px}.app-header h1{font-size:17px}.app-updates{max-width:130px}.app-header small{letter-spacing:1px}.game-picker{min-width:160px}.series-picker{flex-basis:120px;width:120px}.match-settings{grid-template-columns:1fr}.match-settings button{justify-self:start}.competitor-row{grid-template-columns:minmax(0,1fr) 132px;gap:8px}.score-control{grid-template-columns:minmax(0,1fr) 56px}.fighter-controls{grid-template-columns:86px minmax(0,1fr)}.fighter-portrait{height:182px}.costume-option{width:30px;height:32px}.mini-fields{gap:5px}}
 
 .theme-picker{width:140px;flex:0 0 140px}
+
+/* Compact control surface: preserve both competitors and all settings. */
+.app{max-width:1120px;padding:8px 12px 12px}
+.app-header{padding-bottom:6px;gap:9px}
+.app-header>img{width:39px;height:39px}
+.app-header h1{font-size:19px;margin:1px 0}
+.app-header p{display:none}
+.live-toolbar{gap:7px;padding:7px 0;flex-wrap:wrap}
+.game-picker{flex:1 1 175px;min-width:170px}
+.theme-picker,.series-picker{flex:0 1 120px;width:120px}
+.live-state{flex:1 1 150px;min-width:150px}
+.live-state small{display:none}
+.overlay-tools{margin:0 0 7px;background:#111a2b;border:1px solid #2d3d59;border-radius:5px}
+.overlay-tools summary{cursor:pointer;padding:7px 10px;font-size:12px;font-weight:700;color:#cbd9ee}
+.overlay-tools[open] summary{border-bottom:1px solid #2d3d59}
+.overlay-tools .preview-nav{border:0;border-radius:0;padding:7px}
+.match-settings{padding:5px 0 7px}
+.players{gap:8px}
+.player{padding:8px}
+.player-header{margin-bottom:3px}
+.competitor-row{padding:5px 0;gap:8px;grid-template-columns:minmax(0,1fr) 145px}
+.fighter-controls{grid-template-columns:88px minmax(0,1fr);gap:8px;padding-top:7px}
+.fighter-portrait{height:135px}
+.fighter-fields{gap:6px}
+.match-actions{padding-top:7px}
+#shortcutSettings{margin-top:8px;padding:8px 10px}
+@media(max-width:760px){.players{grid-template-columns:1fr}.app{padding:8px}.fighter-controls{grid-template-columns:88px minmax(0,1fr)}.fighter-portrait{height:135px}}

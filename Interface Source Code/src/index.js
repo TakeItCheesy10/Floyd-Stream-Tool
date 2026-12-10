@@ -19,7 +19,7 @@ function showWindow() {
 }
 function createWindow() {
     mainWindow = new BrowserWindow({
-        width: 1280, height: 900, minWidth: 940, minHeight: 620,
+        width: 1080, height: 760, minWidth: 800, minHeight: 580,
         title: 'Floyd Stream Tool',
         webPreferences: { nodeIntegration: false, contextIsolation: true, sandbox: true }
     });
