@@ -3,6 +3,7 @@ let profiles = [], info, live, dirty = false, busy = false, loading = false;
 let revision = 0, disconnected = false;
 const controls = {};
 const sf6 = () => live?.gameId === 'street-fighter-6';
+const marioKart = () => live?.gameId === 'mario-kart-8-deluxe';
 function status(message, state = 'live') { $('publishStatus').textContent = message; $('publishStatus').dataset.state = state; }
 function edited() { if (loading) return; dirty = true; revision++; status('Unpublished changes', 'pending'); }
 async function api(route, body) {
@@ -35,10 +36,10 @@ function buildPlayers() {
     for (const p of ['p1', 'p2']) {
         const side = p === 'p1' ? 'home' : 'away';
         const panel = node('article', 'player ' + side);
-        const head = node('header', 'player-header'); head.append(node('strong', '', side.toUpperCase() + ' SIDE'), node('span', '', p === 'p1' ? 'PLAYER 1 · F1' : 'PLAYER 2 · F2'));
+        const head = node('header', 'player-header'); head.append(node('strong', '', side.toUpperCase() + ' SIDE'), node('span', '', marioKart() ? 'TEAM' : p === 'p1' ? 'PLAYER 1 · F1' : 'PLAYER 2 · F2'));
         const teamRow = node('div', 'competitor-row');
-        const playerRow = node('div', 'competitor-row');
-        const series = scoreField(p, 'NScore', 'Team set wins');
+        const playerRow = node('div', 'competitor-row player-competitor-row');
+        const series = scoreField(p, 'NScore', marioKart() ? 'Grand Prix wins' : 'Team set wins');
         teamRow.append(field('School / team', p + 'Team'), series);
         playerRow.append(field('Player / gamertag', p + 'Name'), scoreField(p, 'BattleScore', 'Player wins'));
         const fighterControls = node('div', 'fighter-controls');
@@ -103,7 +104,7 @@ async function paint(saved) {
         $('allowIntro').checked = Boolean(live.match.allowIntro);
         $('stage').value=live.match.stage==='Random'?'':live.match.stage||'';
         await Promise.all(['p1', 'p2'].map(async p => { await loadSkins(p, live.match[p + 'Skin']); updateArt(p); }));
-        $('shortcutHint').textContent = 'F1 / F2: increase player wins · Enter: publish';
+        $('shortcutHint').textContent = marioKart() ? 'F1 / F2: increase Grand Prix wins · Enter: publish' : 'F1 / F2: increase player wins · Enter: publish';
         setLimits(); dirty = false; status('LIVE · All changes published');
     } finally { loading = false; }
 }
@@ -215,7 +216,7 @@ async function init() {
         if (event.target.closest('#shortcutSettings')) return;
         if ((event.key === 'F1' || event.key === 'F2') && !event.ctrlKey && !event.altKey && !event.shiftKey) {
             if (window.floydGlobalKeys?.has(event.key.toUpperCase())) return;
-            event.preventDefault(); adjust((event.key === 'F1' ? 'p1' : 'p2') + 'BattleScore', 1);
+            event.preventDefault(); adjust((event.key === 'F1' ? 'p1' : 'p2') + (marioKart() ? 'NScore' : 'BattleScore'), 1);
         }
         if (event.key === 'Enter' && event.target.tagName !== 'BUTTON') { event.preventDefault(); publish(); }
     });

@@ -30,7 +30,7 @@ function createApp(options = {}) {
     app.get('/api/active-game', (req, res) => {
         const { activeGame } = store.snapshot();
         res.json({ gameId: activeGame, name: profiles.find(g => g.id === activeGame).name,
-            layouts: Object.fromEntries(['scoreboard', 'versus'].map(kind => [kind, `/layouts/${activeGame}/${kind}`])) });
+            layouts: Object.fromEntries(Object.keys(profiles.find(g => g.id === activeGame).layouts).map(kind => [kind, `/layouts/${activeGame}/${kind}`])) });
     });
     app.get('/api/application', (req,res)=>res.json({version:options.updates?.version || require('../package.json').version,updatesSupported:Boolean(options.updates?.supported)}));
     app.post('/api/updates/check', async (req,res,next)=>{try{if(!options.updates?.supported)return res.status(409).json({error:'Updates are available in the installed app.'});res.json(await options.updates.check());}catch(error){next(error);}});

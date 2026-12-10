@@ -22,6 +22,10 @@ async function refresh() {
             setTimeout(refresh, 500);
             return;
         }
+        if (!data.layouts[kind]) {
+            pendingFrame?.remove(); pendingFrame = null; currentFrame?.remove(); currentFrame = null; activeGame = null;
+            setTimeout(refresh, 500); return;
+        }
         if (data.gameId !== activeGame && !pendingFrame) {
             const url = data.layouts[kind];
             const check = await fetch(url, { method: 'HEAD' });

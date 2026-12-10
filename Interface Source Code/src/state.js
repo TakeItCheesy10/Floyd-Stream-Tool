@@ -133,7 +133,7 @@ function createStore({ dataDir, textsDir, games }) {
             const next = structuredClone(state);
             next.activeGame = id;
             next.matches[id] ||= validate(id, games.find(g => g.id === id).defaults || {});
-            next.matches[id].theme = state.matches[state.activeGame].theme;
+            next.matches[id].theme = id === 'mario-kart-8-deluxe' ? 'floyd' : state.matches[state.activeGame].theme;
             return commit(next);
         },
         resetSelections() {

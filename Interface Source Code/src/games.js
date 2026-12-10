@@ -8,5 +8,9 @@ const games = [{
     defaults: { p1Color: 'Blue', p2Color: 'Red', bestOf: 'Bo5', tournamentName: 'Floyd Esports' },
     validate: validateStreetFighter,
     layouts: { scoreboard: 'Street Fighter Scoreboard.html', versus: 'Street Fighter VS.html' }
+}, {
+    id: 'mario-kart-8-deluxe', name: 'Mario Kart 8 Deluxe', characters: [],
+    defaults: { theme: 'floyd' }, validate: (input, info) => validateSmash({ ...input, theme: 'floyd' }, info),
+    layouts: { scoreboard: 'Mario Kart Scoreboard.html' }
 }];
 module.exports = { games };

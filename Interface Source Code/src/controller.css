@@ -86,3 +86,12 @@ body:not([data-game="street-fighter-6"]) .sf6-only{display:none!important}body[d
 .match-actions{padding-top:7px}
 #shortcutSettings{margin-top:8px;padding:8px 10px}
 @media(max-width:760px){.players{grid-template-columns:1fr}.app{padding:8px}.fighter-controls{grid-template-columns:88px minmax(0,1fr)}.fighter-portrait{height:135px}}
+
+/* Mario Kart presents only match controls relevant to Grand Prix wins. */
+body[data-game="mario-kart-8-deluxe"] .smash-only,body[data-game="mario-kart-8-deluxe"] .sf6-only,
+body[data-game="mario-kart-8-deluxe"] .series-picker,body[data-game="mario-kart-8-deluxe"] .theme-picker,
+body[data-game="mario-kart-8-deluxe"] .player-competitor-row,
+body[data-game="mario-kart-8-deluxe"] .fighter-portrait,
+body[data-game="mario-kart-8-deluxe"] .fighter-fields>label{display:none!important}
+body[data-game="mario-kart-8-deluxe"] .fighter-controls{display:block}
+body[data-game="mario-kart-8-deluxe"] .players{margin-top:8px}
