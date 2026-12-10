@@ -1,5 +1,5 @@
-# Floyd Stream Tool 2.3.0
+# Floyd Stream Tool 2.3.1
 
-- Redesigned the Floyd Smash and Street Fighter VS screens around the centered reference layout, with animated illuminated frame highlights.
-- Each side uses the selected school colors. Fighter art, scores and the Smash stage remain connected to the controller.
-- Scoreboard designs and existing OBS URLs remain in place.
+- Floyd scoreboards use the selected team-card design with vibrant school colors and centered team and player scores.
+- School and player names, character icons, win markers, and animated energy remain available for Smash and Street Fighter.
+- Default theme, VS screens, and OBS URLs remain in place.
