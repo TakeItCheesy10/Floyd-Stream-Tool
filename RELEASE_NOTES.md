@@ -1,5 +1,5 @@
-# Floyd Stream Tool 2.2.4
+# Floyd Stream Tool 2.2.5
 
-- Floyd scoreboards have angular, stepped outlines inspired by the reference image.
-- Pixel and light motion travels inward from both sides, with matching name and score reveals.
-- School colors, scoreboard proportions, the Default theme, and OBS links remain available.
+- Floyd scoreboards have mirrored panels and horizontal pixel patterns.
+- Animated light streaks and pixels travel from the outer edges toward the center.
+- School colors, Default theme and existing OBS links remain available.

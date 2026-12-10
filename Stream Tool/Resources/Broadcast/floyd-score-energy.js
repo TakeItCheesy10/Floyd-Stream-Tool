@@ -1,34 +1,36 @@
-/* Floyd scorebug texture: fractured pixel bands with independently drifting light. */
+/* Horizontal Floyd energy, drawn once in outside-to-center coordinates and mirrored for the away side. */
 (() => {
  if (document.body.classList.contains('versus-screen')) return;
- const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- const panels = [...document.querySelectorAll('.scorebug .side')].map((side, sideIndex) => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const panels=[...document.querySelectorAll('.scorebug .side')].map((side,index)=>{
   const canvas=document.createElement('canvas');canvas.className='floyd-reference-energy';canvas.setAttribute('aria-hidden','true');side.prepend(canvas);
   const texture=document.createElement('canvas'),ctx=canvas.getContext('2d'),tx=texture.getContext('2d');
-  let width=0,height=0,primary='',secondary='',pieces=[],rays=[],seed=4301+sideIndex*683;
+  let width=0,height=0,primary='',secondary='',seed=4301,particles=[],streaks=[];
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
   function rebuild(){
    const w=side.clientWidth,h=side.clientHeight,style=getComputedStyle(side),p=style.getPropertyValue('--primary').trim(),s=style.getPropertyValue('--secondary').trim();
-   if(!w||!h)return;
-   if(w===width&&h===height&&p===primary&&s===secondary)return;
-   width=canvas.width=texture.width=w;height=canvas.height=texture.height=h;primary=p;secondary=s;seed=4301+sideIndex*683;
-   tx.clearRect(0,0,w,h);tx.fillStyle='#030916';tx.fillRect(0,0,w,h);
-   // Angled ribbons in the same direction, interrupted by triangular fragments.
-   for(let i=0;i<36;i++){const x=random()*(w+220)-120,band=3+random()*25;tx.globalAlpha=.08+random()*.22;tx.fillStyle=i%7===0?secondary:primary;tx.beginPath();tx.moveTo(x,h);tx.lineTo(x+band,h);tx.lineTo(x+band+h*1.1,0);tx.lineTo(x+h*1.1,0);tx.closePath();tx.fill();}
-   for(let i=0;i<400;i++){const x=random()*w,y=random()*h,size=2+Math.floor(random()*9),band=Math.sin((x+y*1.1)/33);if(band<-.45&&random()<.78)continue;tx.globalAlpha=.07+random()*.48;tx.fillStyle=random()<.10?secondary:primary;
-    if(random()<.4){tx.beginPath();tx.moveTo(x,y);tx.lineTo(x+size,y);tx.lineTo(x+size,y-size);tx.closePath();tx.fill()}else tx.fillRect(x,y,size,size);
-    if(size>7&&random()<.35){tx.globalAlpha=.14;tx.strokeStyle='#e3f4ff';tx.strokeRect(x+.5,y+.5,size-1,size-1)}
-   }
+   if(!w||!h)return;if(w===width&&h===height&&p===primary&&s===secondary)return;
+   width=canvas.width=texture.width=w;height=canvas.height=texture.height=h;primary=p;secondary=s;seed=4301;
+   tx.fillStyle='#030916';tx.fillRect(0,0,w,h);
+   for(let i=0;i<28;i++){const y=random()*h,bar=2+random()*10;tx.globalAlpha=.06+random()*.18;tx.fillStyle=i%8===0?s:p;tx.fillRect(0,y,w,bar)}
+   for(let i=0;i<270;i++){const x=random()*w,y=random()*h,size=2+Math.floor(random()*9);tx.globalAlpha=.08+random()*.42;tx.fillStyle=random()<.1?s:p;tx.fillRect(x,y,size,size);if(random()<.22)tx.fillRect(x+size,y,size*2,Math.max(1,size/3))}
    tx.globalAlpha=1;
-   pieces=Array.from({length:65},()=>({x:random()*w,y:random()*h,size:2+random()*5,speed:3+random()*9,phase:random()*6,accent:random()<.12}));
-   rays=Array.from({length:9},()=>({x:random()*(w+250)-120,y:random()*h,speed:12+random()*24,length:45+random()*105,phase:random()*12,accent:random()<.2}));
+   particles=Array.from({length:45},()=>({x:random()*w,y:random()*h,size:2+random()*5,speed:24+random()*30,accent:random()<.12}));
+   streaks=Array.from({length:8},()=>({offset:random()*(w+250),y:8+random()*(h-16),speed:70+random()*70,length:45+random()*110,accent:random()<.2}));
   }
   function render(t){
-   rebuild();if(!width||!height)return;ctx.clearRect(0,0,width,height);ctx.drawImage(texture,0,0);
-   if(reduced.matches)return;
-   for(const p of pieces){const direction=sideIndex===0?1:-1;const x=((p.x+direction*t*p.speed)%(width+20)+(width+20))%(width+20)-10,y=p.y;ctx.fillStyle=p.accent?secondary:primary;ctx.globalAlpha=.10+.38*Math.pow(Math.max(0,Math.sin(t*.7+p.phase)),3);ctx.fillRect(x,y,p.size,p.size)}
-   ctx.lineCap='butt';for(const r of rays){const direction=sideIndex===0?1:-1;const span=width+250;const x=((r.x+direction*t*r.speed)%span+span)%span-120,y=r.y,glow=.12+.28*Math.pow(Math.max(0,Math.sin(t*.55+r.phase)),4);ctx.globalAlpha=glow;ctx.strokeStyle=r.accent?secondary:primary;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=9;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r.length,y-r.length);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=glow*.65;ctx.lineWidth=.7;ctx.strokeStyle='#e6f6ff';ctx.stroke()}
-   ctx.globalAlpha=1;
+   rebuild();if(!width||!height)return;
+   ctx.clearRect(0,0,width,height);ctx.save();
+   if(index===1){ctx.translate(width,0);ctx.scale(-1,1)}
+   ctx.drawImage(texture,0,0);
+   if(!reduced.matches){
+    for(const p of particles){const x=(p.x+t*p.speed)%(width+20)-10;ctx.fillStyle=p.accent?secondary:primary;ctx.globalAlpha=.26;ctx.fillRect(x,p.y,p.size,p.size)}
+    for(const r of streaks){const x=(r.offset+t*r.speed)%(width+r.length+100)-r.length-50;
+     const grad=ctx.createLinearGradient(x-r.length,r.y,x,r.y);grad.addColorStop(0,'transparent');grad.addColorStop(.8,r.accent?secondary:primary);grad.addColorStop(1,'#ffffff');
+     ctx.globalAlpha=.8;ctx.fillStyle=grad;ctx.fillRect(x-r.length,r.y,r.length,2);ctx.fillRect(x-5,r.y-1,5,4);
+    }
+   }
+   ctx.restore();ctx.globalAlpha=1;
   }
   return {render};
  });
