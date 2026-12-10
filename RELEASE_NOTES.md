@@ -1,5 +1,5 @@
-# Floyd Stream Tool 2.2.6
+# Floyd Stream Tool 2.2.7
 
-- Compact window and match controls put both sides within easier reach.
-- Previews and OBS links are grouped together; duplicate publish control removed.
-- Floyd scoreboard primary school colors are brighter while the existing pattern and animation remain.
+- Floyd VS screens for Smash and Street Fighter share the scoreboards' horizontal pixel design and inward-moving energy.
+- Includes compact match controls and brighter school primary colors on Floyd scoreboards.
+- Existing OBS links and game-specific VS content remain available.
