@@ -75,3 +75,11 @@ body[data-theme=floyd] .scorebug .floyd-reference-energy{display:block}
 body[data-theme=floyd] .scorebug .battle-frame>.energy-field{display:none}
 body[data-theme=floyd] .scorebug .meter-frame{z-index:1;background:linear-gradient(180deg,#02071460,#020611a8)}
 body[data-theme=floyd] .scorebug .player-row{z-index:1;background:linear-gradient(180deg,#0b1729c9,#030814ed)}
+
+/* Floyd scoreboards: stepped diagonal outlines, with the center left clear. */
+body[data-theme=floyd] .scorebug .battle-frame{border:0;box-shadow:none;background:transparent}
+body[data-theme=floyd] .scorebug .battle-frame:before{display:none}
+body[data-theme=floyd] .scorebug .battle-frame:after{bottom:-3px;height:3px;z-index:2}
+body[data-theme=floyd] .scorebug .side.home{clip-path:polygon(0 13%,3% 0,100% 0,97% 16%,100% 16%,100% 86%,97% 100%,3% 100%,0 87%)}
+body[data-theme=floyd] .scorebug .side.away{clip-path:polygon(0 0,97% 0,100% 13%,100% 87%,97% 100%,0 100%,3% 84%,0 84%)}
+body[data-theme=floyd] .scorebug .side:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--primary),var(--secondary) 50%,var(--primary));clip-path:polygon(3% 0,100% 0,100% 3px,3% 3px);opacity:.8}

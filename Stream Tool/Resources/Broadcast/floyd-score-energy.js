@@ -26,8 +26,8 @@
   function render(t){
    rebuild();if(!width||!height)return;ctx.clearRect(0,0,width,height);ctx.drawImage(texture,0,0);
    if(reduced.matches)return;
-   for(const p of pieces){const x=(p.x+t*p.speed)%(width+20)-10,y=(p.y-t*p.speed*.42+height*1000)%height;ctx.fillStyle=p.accent?secondary:primary;ctx.globalAlpha=.10+.38*Math.pow(Math.max(0,Math.sin(t*.7+p.phase)),3);ctx.fillRect(x,y,p.size,p.size)}
-   ctx.lineCap='butt';for(const r of rays){const x=((r.x+t*r.speed+width*1000)%(width+250))-120,y=r.y,glow=.12+.28*Math.pow(Math.max(0,Math.sin(t*.55+r.phase)),4);ctx.globalAlpha=glow;ctx.strokeStyle=r.accent?secondary:primary;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=9;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r.length,y-r.length);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=glow*.65;ctx.lineWidth=.7;ctx.strokeStyle='#e6f6ff';ctx.stroke()}
+   for(const p of pieces){const direction=sideIndex===0?1:-1;const x=((p.x+direction*t*p.speed)%(width+20)+(width+20))%(width+20)-10,y=p.y;ctx.fillStyle=p.accent?secondary:primary;ctx.globalAlpha=.10+.38*Math.pow(Math.max(0,Math.sin(t*.7+p.phase)),3);ctx.fillRect(x,y,p.size,p.size)}
+   ctx.lineCap='butt';for(const r of rays){const direction=sideIndex===0?1:-1;const span=width+250;const x=((r.x+direction*t*r.speed)%span+span)%span-120,y=r.y,glow=.12+.28*Math.pow(Math.max(0,Math.sin(t*.55+r.phase)),4);ctx.globalAlpha=glow;ctx.strokeStyle=r.accent?secondary:primary;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=9;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+r.length,y-r.length);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=glow*.65;ctx.lineWidth=.7;ctx.strokeStyle='#e6f6ff';ctx.stroke()}
    ctx.globalAlpha=1;
   }
   return {render};

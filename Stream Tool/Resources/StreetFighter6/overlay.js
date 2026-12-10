@@ -12,9 +12,10 @@ const text = (id, value) => {
     element.textContent = next;
     if (animate) {
         element.getAnimations().forEach(animation => animation.cancel());
+        const away = id.startsWith('p2');
         element.animate([
-            { opacity: .55, transform: 'translateX(-6px) skewX(-8deg)', clipPath: 'inset(0 80% 0 0)', filter: 'brightness(1.8)' },
-            { opacity: 1, transform: 'translateX(1px) skewX(-2deg)', clipPath: 'inset(0 0 0 0)', filter: 'brightness(1.2)', offset: .58 },
+            { opacity: .55, transform: away ? 'translateX(6px) skewX(8deg)' : 'translateX(-6px) skewX(-8deg)', clipPath: away ? 'inset(0 0 0 80%)' : 'inset(0 80% 0 0)', filter: 'brightness(1.8)' },
+            { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)', filter: 'brightness(1.2)', offset: .58 },
             { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)', filter: 'brightness(1)' }
         ], { duration: 430, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
