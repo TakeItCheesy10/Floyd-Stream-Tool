@@ -204,3 +204,17 @@ test('Splatoon 3 game wins and school colors persist independently', async t => 
  await post('/api/game',{gameId:'mario-kart-8-deluxe'});selected=await post('/api/game',{gameId:'splatoon-3'});assert.equal(selected.data.match.p1NScore,'2');
  await new Promise(r=>service.server.close(r));service=await startServer({port:0,dataDir});assert.equal((await fetch(service.url+'/api/state').then(r=>r.json())).match.p2NScore,'1');
 });
+
+test('Madden NFL team selections, names and colors validate and persist', async t => {
+ const dataDir=fs.mkdtempSync(path.join(os.tmpdir(),'floyd-madden-'));let service=await startServer({port:0,dataDir});
+ t.after(async()=>{await new Promise(r=>service.server.close(r));fs.rmSync(dataDir,{recursive:true,force:true})});
+ const post=async(route,body)=>{const r=await fetch(service.url+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return {status:r.status,data:await r.json()}};
+ const list=require('../src/nfl-teams');assert.equal(list.length,32);assert.equal(new Set(list.map(t=>t.name)).size,32);
+ let selected=await post('/api/game',{gameId:'madden'});assert.equal(selected.status,200);
+ const match={...selected.data.match,gameId:'madden',p1Name:'Home Player',p2Name:'Away Player',p1NflTeam:'Green Bay Packers',p2NflTeam:'Minnesota Vikings'};
+ let saved=await post('/api/scoreboard',match);assert.equal(saved.status,200);assert.equal(saved.data.match.p1NflTeam,'Green Bay Packers');assert.equal(saved.data.match.p2Name,'Away Player');
+ assert.equal((await post('/api/scoreboard',{...match,p1NflTeam:'Unknown team'})).status,400);
+ let active=await fetch(service.url+'/api/active-game').then(r=>r.json());assert.deepEqual(Object.keys(active.layouts),['scoreboard']);assert.equal((await fetch(service.url+active.layouts.scoreboard)).status,200);
+ await post('/api/game',{gameId:'splatoon-3'});selected=await post('/api/game',{gameId:'madden'});assert.equal(selected.data.match.p2NflTeam,'Minnesota Vikings');
+ await new Promise(r=>service.server.close(r));service=await startServer({port:0,dataDir});assert.equal((await fetch(service.url+'/api/state').then(r=>r.json())).match.p1Name,'Home Player');
+});

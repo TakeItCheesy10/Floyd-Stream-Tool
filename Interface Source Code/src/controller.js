@@ -5,6 +5,7 @@ const controls = {};
 const sf6 = () => live?.gameId === 'street-fighter-6';
 const marioKart = () => live?.gameId === 'mario-kart-8-deluxe';
 const splatoon = () => live?.gameId === 'splatoon-3';
+const madden = () => live?.gameId === 'madden';
 const teamOnly = () => marioKart() || splatoon();
 function status(message, state = 'live') { $('publishStatus').textContent = message; $('publishStatus').dataset.state = state; }
 function edited() { if (loading) return; dirty = true; revision++; status('Unpublished changes', 'pending'); }
@@ -35,10 +36,10 @@ function scoreField(p, suffix, label, sfOnly = false) {
 function buildPlayers() {
     $('players').replaceChildren();
     for (const key of Object.keys(controls)) delete controls[key];
-    for (const p of ['p1', 'p2']) {
+    for (const p of (madden() ? ['p2','p1'] : ['p1','p2'])) {
         const side = p === 'p1' ? 'home' : 'away';
         const panel = node('article', 'player ' + side);
-        const head = node('header', 'player-header'); head.append(node('strong', '', side.toUpperCase() + ' SIDE'), node('span', '', teamOnly() ? 'TEAM' : p === 'p1' ? 'PLAYER 1 · F1' : 'PLAYER 2 · F2'));
+        const head = node('header', 'player-header'); head.append(node('strong', '', side.toUpperCase() + ' SIDE'), node('span', '', madden() ? (p === 'p1' ? 'RIGHT SIDE' : 'LEFT SIDE') : teamOnly() ? 'TEAM' : p === 'p1' ? 'PLAYER 1 · F1' : 'PLAYER 2 · F2'));
         const teamRow = node('div', 'competitor-row');
         const playerRow = node('div', 'competitor-row player-competitor-row');
         const series = scoreField(p, 'NScore', marioKart() ? 'Grand Prix wins' : splatoon() ? 'Game wins' : 'Team set wins');
@@ -56,7 +57,9 @@ function buildPlayers() {
         schoolColors.append(field('School primary color', p + 'PrimaryColor', { type: 'color' }), field('School secondary color', p + 'SecondaryColor', { type: 'color' }));
         branding.append(schoolColors);
         fighterFields.append(mini, branding); fighterControls.append(portrait, fighterFields);
-        panel.append(head, teamRow, playerRow, fighterControls); $('players').append(panel);
+        panel.append(head);
+        if (madden()) panel.append(field('NFL team', p + 'NflTeam', { options: [['Select NFL team',''], ...window.NFL_TEAMS.map(team => [team.name,team.name])] }));
+        panel.append(teamRow, playerRow, fighterControls); $('players').append(panel);
         controls[p + 'Character'].onchange = async () => { await loadSkins(p, '1'); updateArt(p); };
     }
 }
@@ -193,13 +196,14 @@ async function init() {
     $('discard').onclick = async () => { if (busy) return; try { await paint(await api('/api/state')); } catch (error) { status(error.message, 'error'); } };
     $('swap').onclick = async () => {
         if (busy) return; const match = draft();
-        for (const suffix of ['Name','Team','Pron','NScore','BattleScore','Character','Skin','Color','WL','PrimaryColor','SecondaryColor','VsColorStrength','ShowCharacterIcon']) [match['p1' + suffix], match['p2' + suffix]] = [match['p2' + suffix], match['p1' + suffix]];
+        for (const suffix of ['NflTeam','Name','Team','Pron','NScore','BattleScore','Character','Skin','Color','WL','PrimaryColor','SecondaryColor','VsColorStrength','ShowCharacterIcon']) [match['p1' + suffix], match['p2' + suffix]] = [match['p2' + suffix], match['p1' + suffix]];
         const original = live; await paint({ ...live, match }); live = original; edited();
     };
     $('reset').onclick = async () => {
         if (busy) return; const match = draft();
         for (const p of ['p1','p2']) Object.assign(match, { [p+'Name']:'', [p+'Team']:'', [p+'Pron']:'', [p+'NScore']:'0', [p+'BattleScore']:0, [p+'Character']:'Random', [p+'Skin']:'1', [p+'WL']:'Nada' });
         Object.assign(match, { currentSet:1, currentBattle:1, round:'', stage:'Random' });
+        if (madden()) { match.p1NflTeam=''; match.p2NflTeam=''; }
         const original = live; await paint({ ...live, match }); live = original; edited();
     };
     $('resetSelections').onclick=async()=>{
@@ -216,7 +220,7 @@ async function init() {
     $('closePreview').onclick = () => { $('previewPanel').hidden = true; $('previewFrame').removeAttribute('src'); };
     document.addEventListener('keydown', event => {
         if (event.target.closest('#shortcutSettings')) return;
-        if ((event.key === 'F1' || event.key === 'F2') && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+        if (!madden() && (event.key === 'F1' || event.key === 'F2') && !event.ctrlKey && !event.altKey && !event.shiftKey) {
             if (window.floydGlobalKeys?.has(event.key.toUpperCase())) return;
             event.preventDefault(); adjust((event.key === 'F1' ? 'p1' : 'p2') + (teamOnly() ? 'NScore' : 'BattleScore'), 1);
         }

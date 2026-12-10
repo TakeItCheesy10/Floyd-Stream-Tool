@@ -1,0 +1,6 @@
+@font-face{font-family:Broadcast;src:url('../Fonts/DeansgateCondensed-Bold.ttf')}
+*{box-sizing:border-box}html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Broadcast,'Arial Narrow',Arial,sans-serif}
+[hidden]{display:none!important}.panel{position:absolute;top:1017px;height:63px;display:flex;align-items:flex-start;justify-content:center;padding:4px 12px;color:var(--ink,#fff);background:var(--primary,#314052);box-shadow:inset 0 2px 0 var(--secondary,#fff)}
+.panel.away{left:254px;width:378px;clip-path:polygon(0 0,100% 0,100% 63%,58.5% 63%,58.5% 100%,0 100%)}
+.panel.home{left:889px;width:365px;clip-path:polygon(0 0,100% 0,100% 100%,39% 100%,39% 63%,0 63%)}
+.panel strong{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;font-size:30px;line-height:35px;letter-spacing:.5px;text-shadow:0 1px 2px #0004}

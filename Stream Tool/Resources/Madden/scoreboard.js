@@ -1,0 +1,5 @@
+(() => {
+ const $=id=>document.getElementById(id);let previous='';
+ function contrast(hex){const v=hex.replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return (.2126*r+.7152*g+.0722*b)>.42?'#111820':'#ffffff'}
+ async function refresh(){try{const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw Error('Match unavailable');const s=await r.json();if(s.gameId!=='madden'){document.body.hidden=true;previous='';return}document.body.hidden=false;const key=JSON.stringify(s.match);if(key===previous)return;for(const p of ['p1','p2']){const side=document.querySelector(p==='p1'?'.home':'.away'),team=window.NFL_TEAMS.find(t=>t.name===s.match[p+'NflTeam']),primary=team?.primary||'#314052';side.style.setProperty('--primary',primary);side.style.setProperty('--secondary',team?.secondary||'#ffffff');side.style.setProperty('--ink',contrast(primary));$(p+'Name').textContent=s.match[p+'Name']||(p==='p1'?'HOME PLAYER':'AWAY PLAYER')}previous=key}catch(e){console.warn(e.message)}finally{setTimeout(refresh,500)}}refresh();
+})();

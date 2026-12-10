@@ -95,3 +95,12 @@ body:not([data-game="street-fighter-6"]) .sf6-only{display:none!important}body[d
 :is(body[data-game="mario-kart-8-deluxe"],body[data-game="splatoon-3"]) .fighter-fields>label{display:none!important}
 :is(body[data-game="mario-kart-8-deluxe"],body[data-game="splatoon-3"]) .fighter-controls{display:block}
 :is(body[data-game="mario-kart-8-deluxe"],body[data-game="splatoon-3"]) .players{margin-top:8px}
+
+body[data-game="madden"] .smash-only,body[data-game="madden"] .sf6-only,
+body[data-game="madden"] .series-picker,body[data-game="madden"] .theme-picker,
+body[data-game="madden"] .player>.competitor-row:not(.player-competitor-row),
+body[data-game="madden"] .player-competitor-row .score-control,
+body[data-game="madden"] .fighter-controls,body[data-game="madden"] #shortcutHint{display:none!important}
+body[data-game="madden"] .player-competitor-row{display:block;margin-top:7px}
+body[data-game="madden"] .player>label{margin-top:5px}
+body[data-game="madden"] .players{margin-top:8px}

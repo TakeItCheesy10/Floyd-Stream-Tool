@@ -53,6 +53,16 @@ function validateSmash(input, info) {
  }
  if(input.stage!=null&&(typeof input.stage!=='string'||input.stage.length>200))invalid('Invalid stage');r.stage=input.stage||'Random';return r;
 }
+function validateMadden(input, info) {
+    const teams = require('./nfl-teams');
+    const result = validateSmash({ ...input, theme:'floyd' }, info);
+    for (const p of ['p1','p2']) {
+        const name = input[p+'NflTeam'] ?? '';
+        if (typeof name !== 'string' || (name && !teams.some(team => team.name === name))) invalid('Unknown NFL team');
+        result[p+'NflTeam'] = name;
+    }
+    return result;
+}
 function validateStreetFighter(input, info) {
     const { characters } = require('./sf6-characters');
     const result = validateMatch(input, { ...info, charactersBase: ['Random', ...characters.map(c => c.name)] });
@@ -133,7 +143,7 @@ function createStore({ dataDir, textsDir, games }) {
             const next = structuredClone(state);
             next.activeGame = id;
             next.matches[id] ||= validate(id, games.find(g => g.id === id).defaults || {});
-            next.matches[id].theme = ['mario-kart-8-deluxe','splatoon-3'].includes(id) ? 'floyd' : state.matches[state.activeGame].theme;
+            next.matches[id].theme = ['mario-kart-8-deluxe','splatoon-3','madden'].includes(id) ? 'floyd' : state.matches[state.activeGame].theme;
             return commit(next);
         },
         resetSelections() {
@@ -148,4 +158,4 @@ function createStore({ dataDir, textsDir, games }) {
         }
     };
 }
-module.exports = { createStore, validateMatch, validateStreetFighter, validateSmash };
+module.exports = { createStore, validateMatch, validateStreetFighter, validateSmash, validateMadden };
