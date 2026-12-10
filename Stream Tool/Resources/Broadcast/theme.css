@@ -113,3 +113,26 @@ body[data-theme=floyd].versus-screen .versus-mark{top:44%;transform:translate(-5
 body[data-theme=floyd].versus-screen .center-spine{display:none}
 body[data-theme=floyd].versus-screen .floyd-vs-trails{display:block}
 .floyd-vs-trails{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+/* Floyd: team cards and central scores based on the selected scoreboard design. */
+body[data-theme=floyd]:not(.versus-screen) .scorebug .battle-frame{grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr)}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .side.home{clip-path:polygon(5.3% 0,100% 0,100% 100%,0 100%,0 30%)}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .side.away{clip-path:polygon(0 0,94.7% 0,100% 30%,100% 100%,0 100%)}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .side:after{clip-path:none;inset:0;background:none;border-top:2px solid color-mix(in srgb,var(--primary),white 35%);border-bottom:3px solid var(--primary)}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .meter-frame{padding-left:28px;padding-right:28px}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .team-row{justify-content:flex-start}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .away .team-row{justify-content:flex-end}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .team-row strong{font-size:30px}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .set-score,
+body[data-theme=floyd]:not(.versus-screen) .scorebug .battle-wins b{display:none}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .center-brand{margin:-4px -3px;display:flex;align-items:center;justify-content:center;clip-path:polygon(7% 0,93% 0,100% 15%,100% 85%,93% 100%,7% 100%,0 85%,0 15%);background:linear-gradient(120deg,var(--p1-primary),#6fa8e6 44%,#e6929e 56%,var(--p2-primary));padding:2px;z-index:3}
+.floyd-center-scores{display:none}
+body[data-theme=floyd]:not(.versus-screen) .floyd-center-scores{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;clip-path:inherit;background:linear-gradient(135deg,color-mix(in srgb,var(--p1-primary),#050b19 78%),#050916 45% 55%,color-mix(in srgb,var(--p2-primary),#050b19 78%));text-shadow:0 2px 3px #000}
+.floyd-center-scores .score-label{font:700 9px/1 'Segoe UI',sans-serif;letter-spacing:1.4px;color:#c9dcf3}
+.floyd-center-scores .score-pair{display:flex;align-items:center;justify-content:center;gap:10px;font-size:42px;line-height:1;font-variant-numeric:tabular-nums}
+.floyd-center-scores .player-pair{font-size:25px;gap:12px}
+.floyd-center-scores .score-pair b{min-width:26px;text-align:center}
+.floyd-center-scores .score-pair b:first-child{color:color-mix(in srgb,var(--p1-primary),white 72%)}
+.floyd-center-scores .score-pair b:last-child{color:color-mix(in srgb,var(--p2-primary),white 72%)}
+.floyd-center-scores .score-pair span{font-size:.52em;color:#a7c1da}
+body[data-theme=floyd]:not(.versus-screen) .scorebug .floyd-reference-energy{filter:saturate(1.18) brightness(1.22)}

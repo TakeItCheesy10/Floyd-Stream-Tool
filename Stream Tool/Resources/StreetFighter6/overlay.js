@@ -7,7 +7,7 @@ const text = (id, value) => {
     if (element.textContent === next) return;
     const animate = previous && document.body.dataset.theme === 'floyd' &&
         !document.body.classList.contains('versus-screen') &&
-        /^(p[12])(Team|Name|Score|BattleScore)$/.test(id) &&
+        /^(p[12])(Team|Name|Score|BattleScore|CenterScore|CenterBattleScore)$/.test(id) &&
         !matchMedia('(prefers-reduced-motion: reduce)').matches;
     element.textContent = next;
     if (animate) {
@@ -61,6 +61,8 @@ async function refresh() {
             text(`${p}Character`, match[`${p}Character`] === 'Random' ? 'SELECT FIGHTER' : match[`${p}Character`]);
             text(`${p}Score`, match[`${p}NScore`]);
             text(`${p}BattleScore`, match[`${p}BattleScore`]);
+            text(`${p}CenterScore`, match[`${p}NScore`]);
+            text(`${p}CenterBattleScore`, match[`${p}BattleScore`]);
             pips(`${p}SetPips`, Number(match[`${p}NScore`]), max);
             pips(`${p}BattlePips`, Number(match[`${p}BattleScore`]), 2);
             const icon = $(`${p}Icon`);
