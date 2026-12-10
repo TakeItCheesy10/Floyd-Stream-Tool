@@ -192,3 +192,15 @@ test('Mario Kart Grand Prix scores, colors, game isolation and supported overlay
  await post('/api/game',{gameId:'smash-ultimate'});let restored=await post('/api/game',{gameId:'mario-kart-8-deluxe'});assert.equal(restored.data.match.p1NScore,'2');assert.equal(restored.data.match.p2Team,'Raton');
  await new Promise(r=>service.server.close(r));service=await startServer({port:0,dataDir});assert.equal((await fetch(service.url+'/api/state').then(r=>r.json())).match.p1NScore,'2');
 });
+
+test('Splatoon 3 game wins and school colors persist independently', async t => {
+ const dataDir=fs.mkdtempSync(path.join(os.tmpdir(),'floyd-splatoon-'));let service=await startServer({port:0,dataDir});
+ t.after(async()=>{await new Promise(r=>service.server.close(r));fs.rmSync(dataDir,{recursive:true,force:true})});
+ const post=async(route,body)=>{const r=await fetch(service.url+route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});return {status:r.status,data:await r.json()}};
+ let selected=await post('/api/game',{gameId:'splatoon-3'});assert.equal(selected.status,200);assert.equal(selected.data.match.theme,'floyd');
+ let match={...selected.data.match,gameId:'splatoon-3',p1Team:'Floyd',p2Team:'Dulce',p1NScore:'2',p2NScore:'1',p1PrimaryColor:'#ff8800',p2PrimaryColor:'#6611ee'};
+ let saved=await post('/api/scoreboard',match);assert.equal(saved.status,200);assert.equal(saved.data.match.p1NScore,'2');assert.equal(saved.data.match.p2PrimaryColor,'#6611ee');assert.equal((await post('/api/scoreboard',{...match,p2NScore:'-1'})).status,400);
+ let active=await fetch(service.url+'/api/active-game').then(r=>r.json());assert.deepEqual(Object.keys(active.layouts),['scoreboard']);assert.equal((await fetch(service.url+active.layouts.scoreboard)).status,200);assert.equal((await fetch(service.url+'/layouts/splatoon-3/versus')).status,404);
+ await post('/api/game',{gameId:'mario-kart-8-deluxe'});selected=await post('/api/game',{gameId:'splatoon-3'});assert.equal(selected.data.match.p1NScore,'2');
+ await new Promise(r=>service.server.close(r));service=await startServer({port:0,dataDir});assert.equal((await fetch(service.url+'/api/state').then(r=>r.json())).match.p2NScore,'1');
+});

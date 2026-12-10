@@ -12,5 +12,9 @@ const games = [{
     id: 'mario-kart-8-deluxe', name: 'Mario Kart 8 Deluxe', characters: [],
     defaults: { theme: 'floyd' }, validate: (input, info) => validateSmash({ ...input, theme: 'floyd' }, info),
     layouts: { scoreboard: 'Mario Kart Scoreboard.html' }
+}, {
+    id: 'splatoon-3', name: 'Splatoon 3', characters: [],
+    defaults: { theme: 'floyd' }, validate: (input, info) => validateSmash({ ...input, theme: 'floyd' }, info),
+    layouts: { scoreboard: 'Splatoon Scoreboard.html' }
 }];
 module.exports = { games };
