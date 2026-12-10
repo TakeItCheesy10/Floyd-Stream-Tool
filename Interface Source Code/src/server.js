@@ -3,7 +3,6 @@ const path = require('node:path');
 const fs = require('node:fs');
 const { createStore } = require('./state');
 const { games } = require('./games');
-const { createStartingSoonStore } = require('./starting-soon-store');
 function resolveBaseDir() {
     if (process.env.FLOYD_RESOURCE_DIR) return path.resolve(process.env.FLOYD_RESOURCE_DIR);
     if (process.env.PORTABLE_EXECUTABLE_DIR) return process.env.PORTABLE_EXECUTABLE_DIR;
@@ -15,9 +14,7 @@ function createApp(options = {}) {
     const baseDir = options.baseDir || resolveBaseDir();
     const profiles = options.games || games;
     const textsDir = path.join(baseDir, 'Resources', 'Texts');
-    const dataDir = options.dataDir || process.env.FLOYD_DATA_DIR || path.join(baseDir, '.floyd-state');
-    const store = createStore({ dataDir, textsDir, games: profiles });
-    const startingSoon = createStartingSoonStore(dataDir);
+    const store = createStore({ dataDir: options.dataDir || process.env.FLOYD_DATA_DIR || path.join(baseDir, '.floyd-state'), textsDir, games: profiles });
     app.disable('x-powered-by');
     app.use((req, res, next) => {
         res.set('Cache-Control', 'no-store');
@@ -27,9 +24,6 @@ function createApp(options = {}) {
         if (origin && origin !== `http://${host}`) return res.status(403).json({ error: 'Foreign origin rejected' });
         next();
     });
-    app.get('/api/starting-soon', (req, res) => res.json(startingSoon.get()));
-    app.post('/api/starting-soon', express.json({ limit: '1450kb', inflate: false }), (req, res) => res.json(startingSoon.save(req.body)));
-    app.get('/overlay/starting-soon', (req, res) => res.sendFile(path.join(__dirname, 'starting-soon.html')));
     app.use(express.json({ limit: '32kb', inflate: false }));
     const interfaceInfo = JSON.parse(fs.readFileSync(path.join(textsDir, 'InterfaceInfo.json'), 'utf8'));
     app.get('/api/games', (req, res) => res.json(profiles.map(({ id, name, characters }) => ({ id, name, characters: characters || interfaceInfo.charactersBase.map(name => ({ name, skins: name === 'Random' ? ['1'] : JSON.parse(fs.readFileSync(path.join(textsDir, 'Character Info', name + '.json'), 'utf8')).skinList.map(String), art: name === 'Random' ? '/Resources/Characters/Renders/Random.webp' : `/Resources/Characters/Renders/${name}/1.webp` })) }))));
@@ -107,4 +101,3 @@ async function startServer(options = {}) {
 }
 if (require.main === module) startServer().catch(error => { console.error(error.message); process.exitCode = 1; });
 module.exports = { createApp, startServer, resolveBaseDir };
-

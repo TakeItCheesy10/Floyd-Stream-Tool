@@ -1,10 +1,6 @@
-# Floyd Stream Tool 2.2.0
+# Floyd Stream Tool 2.2.1
 
-- New animated Starting Soon screen for any game.
-- Set a school name, primary and secondary colors, and an optional school logo.
-- Preview and publish the Starting Soon screen independently from the live scoreboard.
-- New OBS browser source: http://127.0.0.1:1111/overlay/starting-soon
+- Removed the Starting Soon screen and its controls.
+- Smash and Street Fighter scoreboards, VS screens, themes, match settings, and shortcuts remain available.
 
-Saved matches, shortcuts and existing OBS links remain in place.
-
-
+Update through Check for updates in the app.
