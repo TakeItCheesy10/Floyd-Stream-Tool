@@ -1,5 +1,5 @@
-# Floyd Stream Tool 2.4.0
+# Floyd Stream Tool 2.5.0
 
-- Added Mario Kart 8 Deluxe with a Floyd-theme team Grand Prix wins scoreboard, designed for four-player split-screen streams.
-- Customize each school's name and colors; the existing OBS scoreboard URL automatically uses the selected game.
-- Smash and Street Fighter scoreboards and VS screens remain available.
+- Added Splatoon 3 with a Floyd-theme scoreboard for team game wins and school colors.
+- The scoreboard is sized for four-player split-screen streams and leaves its center transparent for custom branding.
+- Existing games and OBS scoreboard URL remain available.
