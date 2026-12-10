@@ -97,7 +97,7 @@ body[data-theme=floyd].versus-screen .arena:before{display:none}
 body[data-theme=floyd].versus-screen .center-spine{transform:none}
 
 /* Floyd VS: centered fighter panels and illuminated match cards. */
-body[data-theme=floyd].versus-screen .matchup{inset:194px 80px 109px;gap:150px}
+body[data-theme=floyd].versus-screen .matchup{inset:194px 80px 158px;gap:150px}
 body[data-theme=floyd].versus-screen .portrait-panel{inset:0 25px 142px;clip-path:polygon(5% 0,95% 0,100% 7%,100% 100%,0 100%,0 7%);background:linear-gradient(150deg,var(--primary),color-mix(in srgb,var(--primary),#070c18 70%) 29%,#070c18 88%);box-shadow:none}
 body[data-theme=floyd].versus-screen .portrait-panel:after{background:linear-gradient(140deg,#ffffff10,transparent 24% 74%,color-mix(in srgb,var(--primary),transparent 65%)),repeating-linear-gradient(0deg,transparent 0 4px,#03040a25 4px 5px)}
 body[data-theme=floyd].versus-screen .fighter-art{top:0;left:3%;width:94%;height:calc(100% - 142px);object-position:center bottom}
