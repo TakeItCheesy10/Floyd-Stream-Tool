@@ -65,3 +65,13 @@ body[data-theme=floyd] .scorebug .character-icon,body[data-theme=floyd] .scorebu
 @media(prefers-reduced-motion:reduce){body[data-theme=floyd] .scorebug .side:before{animation:none}}
 
 
+
+/* Procedural Floyd texture: diagonal fragments and moving colored light. */
+body[data-theme=floyd] .scorebug .side{background:#030916}
+body[data-theme=floyd] .scorebug .side:before{display:none}
+body[data-theme=floyd] .scorebug .meter-frame:before{display:none}
+.floyd-reference-energy{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+body[data-theme=floyd] .scorebug .floyd-reference-energy{display:block}
+body[data-theme=floyd] .scorebug .battle-frame>.energy-field{display:none}
+body[data-theme=floyd] .scorebug .meter-frame{z-index:1;background:linear-gradient(180deg,#02071460,#020611a8)}
+body[data-theme=floyd] .scorebug .player-row{z-index:1;background:linear-gradient(180deg,#0b1729c9,#030814ed)}

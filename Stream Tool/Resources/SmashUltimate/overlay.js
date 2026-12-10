@@ -14,9 +14,10 @@ const text = (id, value) => {
     if (animate) {
         element.getAnimations().forEach(animation => animation.cancel());
         element.animate([
-            { opacity: .45, transform: 'translateY(5px)', filter: 'brightness(1.65)' },
-            { opacity: 1, transform: 'translateY(0)', filter: 'brightness(1)' }
-        ], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            { opacity: .55, transform: 'translateX(-6px) skewX(-8deg)', clipPath: 'inset(0 80% 0 0)', filter: 'brightness(1.8)' },
+            { opacity: 1, transform: 'translateX(1px) skewX(-2deg)', clipPath: 'inset(0 0 0 0)', filter: 'brightness(1.2)', offset: .58 },
+            { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0 0)', filter: 'brightness(1)' }
+        ], { duration: 430, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
 };
 function pips(id, count, max) {
