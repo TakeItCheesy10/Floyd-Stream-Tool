@@ -5,7 +5,7 @@
  const ctx=canvas.getContext('2d'), still=matchMedia('(prefers-reduced-motion: reduce)');
  const texture=document.createElement('canvas'), tx=texture.getContext('2d');
  const vs=document.body.classList.contains('versus-screen');
- let width=0,height=0,colors=[],last=0,phase=0,frame,seed=1025;
+ let width=0,height=0,colors=[],last=0,phase=0,frame,seed=1025,floydVs=false,vsStreaks=[];
  const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
  const particles=Array.from({length:vs?95:27},()=>({x:random(),y:random(),size:2+random()*8,speed:.04+random()*.18,delay:random()*6}));
  function rebuild(){
@@ -15,6 +15,17 @@
   const style=getComputedStyle(document.body);
   colors=['--p1-primary','--p2-primary','--p1-secondary','--p2-secondary'].map(p=>style.getPropertyValue(p).trim()||'#ffffff');
   tx.clearRect(0,0,width,height);seed=1025;
+  floydVs=vs && document.body.dataset.theme==='floyd';
+  if(floydVs){
+   for(let side=0;side<2;side++){
+    seed=4301;tx.save();if(side){tx.translate(width,0);tx.scale(-1,1)}
+    tx.fillStyle=colors[side];tx.globalAlpha=.17;tx.fillRect(0,0,width/2,height);
+    for(let i=0;i<65;i++){let y=random()*height,h=2+random()*18;tx.globalAlpha=.04+random()*.18;tx.fillStyle=i%8===0?colors[side+2]:colors[side];tx.fillRect(0,y,width/2,h)}
+    for(let i=0;i<850;i++){let x=random()*width/2,y=random()*height,size=3+random()*16;tx.globalAlpha=.08+random()*.36;tx.fillStyle=random()<.1?colors[side+2]:colors[side];tx.fillRect(x,y,size,size);if(random()<.22)tx.fillRect(x+size,y,size*2,Math.max(1,size/4))}
+    tx.restore();
+   }
+   tx.globalAlpha=1;seed=7401;vsStreaks=Array.from({length:25},()=>({offset:random()*1300,y:random()*height,length:45+random()*190,speed:65+random()*100,accent:random()<.12}));return;
+  }
   // Layered diagonal slivers with thin bevels and stepped pixel edges.
   for(let i=0;i<(vs?95:22);i++){
    const x=random()*width,y=random()*height,side=x<width/2?0:1;
@@ -39,6 +50,18 @@
   const dt=Math.min((now-last)/1000,.1);last=now;phase+=dt;
   ctx.clearRect(0,0,width,height);ctx.drawImage(texture,0,0);
   if(still.matches)return;
+  if(floydVs){
+   for(let side=0;side<2;side++){
+    ctx.save();if(side){ctx.translate(width,0);ctx.scale(-1,1)}
+    for(const r of vsStreaks){const x=(r.offset+phase*r.speed)%(width/2+r.length+100)-r.length-50;
+     const grad=ctx.createLinearGradient(x-r.length,r.y,x,r.y);
+     grad.addColorStop(0,'transparent');grad.addColorStop(.8,colors[side+(r.accent?2:0)]);grad.addColorStop(1,'#ffffff');
+     ctx.fillStyle=grad;ctx.globalAlpha=.7;ctx.fillRect(x-r.length,r.y,r.length,2);ctx.fillRect(x-5,r.y-1,5,4);
+    }
+    ctx.restore();
+   }
+   ctx.globalAlpha=1;return;
+  }
   for(const p of particles){
    const side=p.x<.5?0:1,x=(p.x*width+phase*p.speed*38)%width,y=(p.y*height-phase*p.speed*24+height*100)%height;
    const glow=.12+Math.pow(Math.max(0,Math.sin(phase*.9+p.delay)),5)*.58;

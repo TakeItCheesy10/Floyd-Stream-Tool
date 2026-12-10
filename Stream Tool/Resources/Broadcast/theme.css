@@ -91,3 +91,7 @@ body[data-theme=floyd] .scorebug .away .meter-frame{padding-left:22px;padding-ri
 body[data-theme=floyd] .scorebug .away .player-row{padding-left:22px;padding-right:27px}
 body[data-theme=floyd] .scorebug .health-rail{background:linear-gradient(180deg,#c5e4ff12,transparent 55%)}
 body[data-theme=floyd] .scorebug .health-rail:after{display:none}
+
+/* Floyd VS screens share the scoreboard's horizontal pixel energy. */
+body[data-theme=floyd].versus-screen .arena:before{display:none}
+body[data-theme=floyd].versus-screen .center-spine{transform:none}
