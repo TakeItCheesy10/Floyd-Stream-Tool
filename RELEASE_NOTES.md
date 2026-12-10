@@ -1,4 +1,4 @@
-# Floyd Stream Tool 2.2.8
+# Floyd Stream Tool 2.2.9
 
-- Restored the Floyd scoreboard's original color treatment and animation from version 2.2.5.
-- Retained the matching VS screens and compact app controls.
+- Brightened the school primary colors on Floyd scoreboards while keeping their existing design and animation.
+- Existing VS screens, controller and OBS links remain in place.
