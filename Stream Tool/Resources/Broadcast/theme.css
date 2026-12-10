@@ -30,3 +30,38 @@ body[data-game=smash-ultimate] .scorebug{left:958px;top:42px;bottom:auto;width:1
 
 /* Floyd broadcast accents follow the selected schools; Default stays blue/red. */
 body[data-theme=floyd]{--brand-blue:var(--p1-primary);--brand-red:var(--p2-primary)}
+
+/* Floyd scoreboards: diagonal light, fractured pixels, and school-color accents. */
+body[data-theme=floyd] .scorebug .battle-frame{background:transparent;border-color:#8ab6d3;box-shadow:0 0 0 3px #020611,0 -2px 0 #d8f3ff,0 2px 0 var(--brand-red),0 0 20px #0e58cb55}
+body[data-theme=floyd] .scorebug .side{background:
+ linear-gradient(156deg,#ccedff16,transparent 29%,#0007 30%,transparent 37%),
+ repeating-linear-gradient(132deg,transparent 0 25px,#01040b99 26px 35px,transparent 36px 44px,color-mix(in srgb,var(--primary),transparent 72%) 45px 48px,transparent 49px 70px),
+ linear-gradient(110deg,color-mix(in srgb,var(--primary),#020713 72%),#050c1b 76%)}
+body[data-theme=floyd] .scorebug .side:before{opacity:.6;mask-image:none;background:
+ linear-gradient(135deg,transparent 48%,color-mix(in srgb,var(--secondary),transparent 35%) 49%,transparent 51%) 0 0/140px 140px,
+ repeating-linear-gradient(132deg,transparent 0 68px,#a8dcff38 69px 71px,transparent 72px 100px,color-mix(in srgb,var(--primary),transparent 36%) 101px 104px,transparent 105px 154px);
+ animation:floyd-lights 12s ease-in-out infinite alternate}
+body[data-theme=floyd] .scorebug .away.side:before{animation-duration:16s;animation-delay:-5s}
+body[data-theme=floyd] .scorebug .meter-frame{background:linear-gradient(180deg,#08132944,#02061088)}
+body[data-theme=floyd] .scorebug .meter-frame:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.55;background:
+ linear-gradient(var(--primary),var(--primary)) 14% 21%/7px 7px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 16% 35%/4px 4px no-repeat,
+ linear-gradient(var(--secondary),var(--secondary)) 22% 15%/3px 3px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 27% 70%/9px 9px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 31% 32%/5px 5px no-repeat,
+ linear-gradient(var(--secondary),var(--secondary)) 39% 64%/4px 4px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 45% 10%/6px 6px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 55% 46%/8px 8px no-repeat,
+ linear-gradient(var(--secondary),var(--secondary)) 62% 24%/3px 3px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 71% 72%/6px 6px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 79% 28%/4px 4px no-repeat,
+ linear-gradient(var(--primary),var(--primary)) 87% 60%/8px 8px no-repeat}
+body[data-theme=floyd] .scorebug .player-row{background:linear-gradient(160deg,#183048df,#060b16ef 58%,color-mix(in srgb,var(--primary),#040812 82%));border-bottom-color:var(--secondary)}
+body[data-theme=floyd] .scorebug .set-pips i{border-color:#89bdd5;background:#020714}
+body[data-theme=floyd] .scorebug .set-pips i.won{background:var(--secondary);box-shadow:0 0 11px var(--primary),0 0 3px #fff}
+body[data-theme=floyd] .scorebug .set-score,body[data-theme=floyd] .scorebug .battle-wins b{color:#f7fbff;text-shadow:0 1px 2px #000,0 0 14px var(--primary)}
+body[data-theme=floyd] .scorebug .character-icon,body[data-theme=floyd] .scorebug .icon-unknown{border-color:color-mix(in srgb,var(--primary),white 50%);box-shadow:0 0 8px color-mix(in srgb,var(--primary),transparent 40%)}
+@keyframes floyd-lights{0%{background-position:-140px 0,-150px 0}55%{background-position:0 0,0 0}100%{background-position:140px 0,150px 0}}
+@media(prefers-reduced-motion:reduce){body[data-theme=floyd] .scorebug .side:before{animation:none}}
+
+

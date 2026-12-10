@@ -1,7 +1,23 @@
 // Adapted from Versari's two-level SF6 scorebug. Local data only; no remote match feed.
 const $ = id => document.getElementById(id);
 let previous = '', characters;
-const text = (id, value) => { if ($(id)) $(id).textContent = value; };
+const text = (id, value) => {
+    const element = $(id); if (!element) return;
+    const next = String(value ?? '');
+    if (element.textContent === next) return;
+    const animate = previous && document.body.dataset.theme === 'floyd' &&
+        !document.body.classList.contains('versus-screen') &&
+        /^(p[12])(Team|Name|Score|BattleScore)$/.test(id) &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    element.textContent = next;
+    if (animate) {
+        element.getAnimations().forEach(animation => animation.cancel());
+        element.animate([
+            { opacity: .45, transform: 'translateY(5px)', filter: 'brightness(1.65)' },
+            { opacity: 1, transform: 'translateY(0)', filter: 'brightness(1)' }
+        ], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+};
 function pips(id, count, max) {
     const host = $(id); if (!host) return;
     host.replaceChildren(...Array.from({ length: max }, (_, index) => { const pip = document.createElement('i'); pip.className = index < count ? 'won' : ''; return pip; }));
@@ -36,7 +52,7 @@ async function refresh() {
         text('roundName', match.round || 'MATCH DAY');
         text('seriesLabel', match.bestOf === 'Bo3' ? 'BEST OF 3' : 'BEST OF 5');
         text('firstTo', max);
-        text('matchPosition', `SET ${match.currentSet} · BATTLE ${match.currentBattle}`);
+        text('matchPosition', `SET ${match.currentSet} � BATTLE ${match.currentBattle}`);
         for (const p of ['p1', 'p2']) {
             text(`${p}Team`, match[`${p}Team`] || (p === 'p1' ? 'HOME TEAM' : 'AWAY TEAM'));
             text(`${p}Name`, match[`${p}Name`] || (p === 'p1' ? 'PLAYER 1' : 'PLAYER 2'));
@@ -65,3 +81,4 @@ async function refresh() {
     finally { setTimeout(refresh, 500); }
 }
 refresh();
+
