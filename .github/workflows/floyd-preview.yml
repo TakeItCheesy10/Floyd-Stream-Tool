@@ -4,11 +4,12 @@ on:
     branches: [feature/multi-game-foundation]
     paths:
       - 'Stream Tool/Resources/Broadcast/floyd-score-energy.js'
+      - '.github/workflows/floyd-preview.yml'
 permissions:
   contents: read
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     defaults:
       run:
         working-directory: Interface Source Code
@@ -20,5 +21,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm install --no-save playwright@1.56.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: node ../.github/scripts/verify-floyd.cjs
